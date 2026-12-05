@@ -57,3 +57,36 @@ window.addEventListener('focus', updateNewsDates);
 updateNewsDates();
 setInterval(updateNewsDates, 60000);
 render();
+
+// Recovery calculator: native inputs and outputs, with a single calculation path.
+const recoveryInput = document.getElementById('recovery-amount');
+const traditionalInput = document.getElementById('traditional-fee');
+const leanInput = document.getElementById('lean-fee');
+const moneyFormat = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0
+});
+const formatMoney = value => moneyFormat.format(value);
+const calculatorOutputs = Object.fromEntries(
+  ['recovery-value', 'traditional-rate', 'lean-rate', 'traditional-result',
+    'lean-result', 'fee-savings', 'lean-bar'].map(id => [id, document.getElementById(id)])
+);
+
+function updateRecoveryCalculator() {
+  const recovery = Number(recoveryInput.value);
+  const traditional = Number(traditionalInput.value);
+  const lean = Number(leanInput.value);
+  calculatorOutputs['recovery-value'].textContent = formatMoney(recovery);
+  calculatorOutputs['traditional-rate'].textContent = traditional + '%';
+  calculatorOutputs['lean-rate'].textContent = lean + '%';
+  calculatorOutputs['traditional-result'].textContent = formatMoney(recovery * traditional / 100);
+  calculatorOutputs['lean-result'].textContent = formatMoney(recovery * lean / 100);
+  calculatorOutputs['fee-savings'].textContent = formatMoney(recovery * (traditional - lean) / 100);
+  calculatorOutputs['lean-bar'].style.width = (100 * lean / traditional) + '%';
+}
+
+for (const input of [recoveryInput, traditionalInput, leanInput]) {
+  input.addEventListener('input', updateRecoveryCalculator);
+}
+updateRecoveryCalculator();
