@@ -38,7 +38,6 @@ main { max-width: 1248px; margin: auto; padding: 0 40px; }
 .hero h1 { letter-spacing: -.064em; font-weight: 650; }
 .accent { color: var(--primary); }
 .lede { font-size: clamp(21px,2.3vw,29px); line-height: 1.38; letter-spacing: -.023em; max-width: 690px; font-weight: 450; }
-.lede a { font-weight: 700; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .section { padding: 28px 0 40px; }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 20px; }
@@ -257,7 +256,7 @@ main { max-width: 1248px; margin: auto; padding: 0 40px; }
 .achievement a {font-size:12px;overflow-wrap:anywhere}.home-achievements {grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-achievements .achievement {padding:18px}.home-achievements .achievement>strong {font-size:clamp(28px,4vw,42px)}
 .progress-teaser {text-decoration:none;align-self:stretch;justify-content:center}.progress-teaser:hover .art-caption {text-decoration:underline}.progress-title {font-size:22px;line-height:1.2;font-weight:650;letter-spacing:-.025em}.progress-number {font-size:clamp(40px,6vw,72px);color:var(--primary);line-height:1;letter-spacing:-.055em}
-.founder-conviction {text-align:center;background:var(--primary-container);color:var(--on-primary-container)}.page .founder-conviction h2 {font-size:clamp(32px,5vw,56px);margin:8px 0;letter-spacing:-.045em}
+.founder-conviction {text-align:center;background:var(--primary-container);color:var(--on-primary-container)}.page .founder-conviction h2 {margin:8px 0 16px}.founder-conviction p {max-width:70ch;margin:0 auto 16px}.founder-conviction .button {margin-top:6px}
 .join-actions {display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .economics-grid .achievement>strong {margin-top:20px}.lean-economics {background:var(--secondary-container)}.fraction {display:flex;flex-direction:column;align-items:center;margin:20px auto 6px;font-size:clamp(24px,4vw,40px);font-weight:650;width:fit-content;line-height:1.25;font-variant-numeric:tabular-nums}.fraction span {padding:4px 10px}.fraction span:first-child {border-bottom:2px solid currentColor}.ratio {text-align:center;font-size:28px;font-weight:650;margin:8px 0;color:var(--primary)}
 .calculator h2 {margin-top:0}.calculator label {display:flex;justify-content:space-between;gap:12px;font-weight:600;margin:16px 0 6px}.calculator input[type=range] {width:100%;accent-color:var(--primary);margin:0 0 6px}.fee-results {display:grid;gap:6px;margin-top:24px}.fee-results strong {font-size:clamp(24px,4vw,36px);color:var(--primary);line-height:1.15;font-variant-numeric:tabular-nums}.fee-track {height:14px;background:var(--surface-container-high);border-radius:8px;overflow:hidden;margin-bottom:12px}.fee-bar {height:100%;background:var(--primary);border-radius:8px}.traditional-bar {background:var(--outline)}
@@ -265,15 +264,15 @@ main { max-width: 1248px; margin: auto; padding: 0 40px; }
 @media(max-width:340px) {.achievement-grid:not(.home-achievements) {grid-template-columns:1fr}}
 
 /* Why Lean: evidence-led technology narrative. */
-.lean-page .metrics .metric a {display:inline-block;margin-top:12px;font-size:13px;font-weight:600}
+.lean-page .metrics .metric>a {display:inline-block;margin-top:12px;font-size:13px;font-weight:600}
 .lean-page .metric span {overflow-wrap:anywhere}
 .lean-breakthroughs {display:grid;gap:8px;margin:24px 0}
-.lean-breakthroughs>a {display:grid;grid-template-columns:minmax(84px,112px) minmax(0,1fr) 20px;gap:16px;align-items:center;padding:18px 20px;background:var(--surface-container-low);border:1px solid var(--outline-variant);border-radius:20px;text-decoration:none;color:var(--on-surface)}
-.lean-breakthroughs>a:hover {background:var(--surface-container-high)}
-.lean-breakthroughs>a>strong {font-size:clamp(25px,4vw,38px);letter-spacing:-.04em;color:var(--primary);line-height:1.1}
+.lean-breakthroughs>:is(a,.linked-card) {display:grid;grid-template-columns:minmax(84px,112px) minmax(0,1fr) 20px;gap:16px;align-items:center;padding:18px 20px;background:var(--surface-container-low);border:1px solid var(--outline-variant);border-radius:20px;text-decoration:none;color:var(--on-surface)}
+.lean-breakthroughs>:is(a,.linked-card):hover {background:var(--surface-container-high)}
+.lean-breakthroughs>:is(a,.linked-card)>strong {font-size:clamp(25px,4vw,38px);letter-spacing:-.04em;color:var(--primary);line-height:1.1}
 .lean-breakthroughs h3 {font-size:18px;line-height:1.3;margin:0 0 5px}
 .lean-breakthroughs p {font-size:14px;line-height:1.5;margin:0;color:var(--on-surface-variant)}
-.lean-breakthroughs>a>span {color:var(--primary)}
+.lean-breakthroughs>:is(a,.linked-card)>span {color:var(--primary)}
 .lean-market-number {display:block;font-size:clamp(42px,7vw,70px);line-height:1.08;color:var(--primary);letter-spacing:-.05em;margin:12px 0 10px}
 .lean-market-directions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-top:1px solid var(--outline-variant);padding-top:20px}
 .lean-market-directions article {min-width:0}
@@ -295,7 +294,15 @@ main { max-width: 1248px; margin: auto; padding: 0 40px; }
 .lean-flow-arrow {color:var(--primary);font-size:21px;line-height:1.5}
 .lean-workflow>p {font-size:12px;color:var(--on-surface-variant);margin:16px 0 0}
 .lean-closing {background:var(--primary-container);color:var(--on-primary-container)}.lean-closing h2 {font-size:clamp(28px,5vw,42px);margin:0 0 12px}.lean-closing .hero-actions {margin:18px 0 0}
-@media(max-width:700px) {.lean-page .metrics .metric {display:grid;grid-template-columns:minmax(86px,auto) 1fr;gap:6px 12px;align-items:center}.lean-page .metrics .metric a {grid-column:2;margin-top:0}.lean-page .metric strong {font-size:clamp(27px,6vw,34px)}.lean-market-directions {grid-template-columns:1fr;gap:20px}.lean-breakthroughs>a {grid-template-columns:78px minmax(0,1fr) 12px;gap:10px;padding:14px}.lean-breakthroughs h3 {font-size:16px}.lean-breakthroughs p {font-size:13px}.lean-code-card .code {padding:14px;font-size:12px}.lean-workflow {padding:12px}.lean-flow-row>span {font-size:12px;padding:10px 4px}}
+@media(max-width:700px) {.lean-page .metrics .metric {display:grid;grid-template-columns:minmax(86px,auto) 1fr;gap:6px 12px;align-items:center}.lean-page .metrics .metric>a {grid-column:2;margin-top:0}.lean-page .metric strong {font-size:clamp(27px,6vw,34px)}.lean-market-directions {grid-template-columns:1fr;gap:20px}.lean-breakthroughs>:is(a,.linked-card) {grid-template-columns:78px minmax(0,1fr) 12px;gap:10px;padding:14px}.lean-breakthroughs h3 {font-size:16px}.lean-breakthroughs p {font-size:13px}.lean-code-card .code {padding:14px;font-size:12px}.lean-workflow {padding:12px}.lean-flow-row>span {font-size:12px;padding:10px 4px}}
 
 /* Initial calculator state; the module updates the width on input. */
 #lean-bar { width: 16.6667%; }
+
+/* Independent inline technology links within navigable cards. */
+.lean-link {color:inherit;font-weight:inherit;text-decoration:underline;text-decoration-color:var(--primary);text-underline-offset:.15em}
+.lean-link:hover {color:var(--primary)}
+.linked-card {position:relative;isolation:isolate}
+.card-destination {position:absolute;inset:0;z-index:1;border-radius:inherit}
+.linked-card .lean-link {position:relative;z-index:2}
+.linked-card:focus-within {outline:2px solid var(--primary);outline-offset:3px}
