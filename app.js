@@ -4,7 +4,6 @@ const routes = [...main.querySelectorAll(':scope > .route')];
 const routeById = new Map(routes.map(route => [route.id, route]));
 const navLinks = [...document.querySelectorAll('.app-bar nav a')];
 const home = routeById.get('home');
-const titleSuffix = 'A PeaceTech VC project · Israel';
 
 function render({ focus = false } = {}) {
   const id = location.hash.slice(1) || 'home';
@@ -17,7 +16,9 @@ function render({ focus = false } = {}) {
   for (const page of routes) page.hidden = page !== route;
 
   const heading = route.querySelector('h1');
-  document.title = heading.innerText.replace(/\s+/g, ' ').trim() + ' | ' + titleSuffix;
+  document.title = route.id === 'home'
+    ? 'Lean Litigation — T-shirts vs. Corporate Suits'
+    : heading.innerText.replace(/\s+/g, ' ').trim() + ' | Lean Litigation';
   for (const link of navLinks) {
     const navId = link.hash.slice(1);
     const active = navId === id ||
