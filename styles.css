@@ -132,7 +132,6 @@ main { max-width: 1248px; margin: auto; padding: 0 40px; }
 .news-row:hover { background: var(--surface-container-high); }
 .news-row:focus-visible { outline-offset: -4px; }
 .news-copy { letter-spacing: -.012em; }
-.news-copy strong { color: var(--primary); font-weight: 800; }
 .news-chevron { font-size: 20px; color: var(--primary); text-align: right; }
 .hero { margin-top: 22px; background: var(--primary-container); border-radius: var(--radius-large); padding: 48px 48px 42px; grid-template-columns: minmax(0,1.7fr) minmax(0,.8fr); gap: 24px; position: relative; overflow: hidden; min-height: 440px; }
 .hero-copy { align-self: center; z-index: 1; padding: 0; }
@@ -169,7 +168,7 @@ main { max-width: 1248px; margin: auto; padding: 0 40px; }
 .relative-date { font-size: 15px; line-height: 1.2; font-weight: 800; color: var(--primary); }
 .news-freshness { font-size: 10px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: #A12624; }
 .news-freshness[hidden] { display: none; }
-.news-copy { font-size: 16px; line-height: 1.45; font-weight: 650; }
+.news-copy { font-size: 16px; line-height: 1.45; font-weight: 500; }
 .news-strip-footer { padding: 7px 20px; border-top: 1px solid var(--outline-variant); text-align: right; }
 .news-strip-footer a { font-size: 12px; font-weight: 700; color: var(--primary); text-decoration: none; }
 .article-date { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 18px 0 22px; color: var(--on-surface-variant); font-size: 14px; }
