@@ -85,10 +85,10 @@ main { max-width: 1248px; margin: auto; padding: 0 40px; }
 .code code { font: inherit; }
 .page .content-card .section-label+p { font-size: 18px; }
 .site-footer { border-top: 1px solid var(--outline-variant); background: var(--surface-container-low); }
-.footer-inner { max-width: 1248px; margin: auto; padding: 24px 40px; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.footer-inner { max-width: 1248px; margin: auto; padding: 16px 40px; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0 16px; }
 .footer-brand { font-size: 17px; font-weight: 650; text-decoration: none; }
 .footer-inner p { font-size: 13px; color: var(--on-surface-variant); margin-top: 3px; }
-.footer-inner p.fine-print { font-size: 11px; margin-top: 8px; }
+.footer-inner p.fine-print { grid-column: 1 / -1; font-size: 11px; margin-top: 0; overflow-wrap: anywhere; }
 .footer-inner nav a { font-size: 13px; }
 @media(max-width:950px) {
   .app-bar-inner, main, .footer-inner { padding-inline: 28px; }
@@ -119,7 +119,7 @@ main { max-width: 1248px; margin: auto; padding: 0 40px; }
   .metric { display: flex; gap: 16px; align-items: center; padding: 18px; }
   .metric strong { font-size: 34px; flex-shrink: 0; margin: 0; }
   .content-card { padding: 22px; }
-  .footer-inner { flex-direction: column; gap: 12px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 4px; }
   .footer-inner nav { flex-wrap: wrap; margin-left: -12px; }
 }
 @media(prefers-reduced-motion:reduce) {
