@@ -15,6 +15,7 @@ function render({ focus = false } = {}) {
   const route = routeById.get(id) ?? target?.closest('.route') ?? home;
   for (const page of routes) page.hidden = page !== route;
 
+  main.dataset.routed = '';
   const heading = route.querySelector('h1');
   document.title = route.id === 'home'
     ? 'Lean Litigation — T-shirts vs. Corporate Suits'
@@ -22,7 +23,7 @@ function render({ focus = false } = {}) {
   for (const link of navLinks) {
     const navId = link.hash.slice(1);
     const active = navId === id ||
-      (navId === 'cases' && ['alpoge', 'lavrenko'].includes(route.id)) ||
+      (navId === 'cases' && (id === 'cases' || ['alpoge', 'lavrenko'].includes(route.id))) ||
       (navId === 'news' && route.id.startsWith('news-'));
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -33,6 +34,33 @@ function render({ focus = false } = {}) {
   } else {
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (focus) heading.focus({ preventScroll: true });
+  }
+}
+
+// The full article is authoritative for titles and dates; teaser copy is a no-JS fallback.
+function syncNewsTeasers() {
+  for (const title of document.querySelectorAll('[data-news-title]')) {
+    const article = routeById.get(title.dataset.newsTitle);
+    const source = article?.querySelector('h1');
+    if (!source) continue;
+    const text = source.textContent.replace(/\s+/g, ' ').trim() + (title.dataset.newsSuffix || '');
+    // Rebuild inline technology links without copying headline-specific styling or IDs.
+    const nodes = text.split(/(\bLean\b)/g).filter(Boolean).map(part => {
+      if (part !== 'Lean') return document.createTextNode(part);
+      const link = document.createElement('a');
+      link.className = 'lean-link';
+      link.href = '#lean';
+      link.textContent = part;
+      return link;
+    });
+    title.replaceChildren(...nodes);
+    const date = article.querySelector('.article-date time');
+    const teaserDate = title.closest('.linked-card')?.querySelector('time');
+    if (date && teaserDate) {
+      teaserDate.dateTime = date.dateTime;
+      teaserDate.title = date.textContent.trim();
+      if (!teaserDate.hasAttribute('data-relative-date')) teaserDate.textContent = date.textContent;
+    }
   }
 }
 
@@ -53,8 +81,16 @@ function updateNewsDates() {
   }
 }
 
+document.querySelector('.skip-link').addEventListener('click', event => {
+  const heading = main.querySelector('.route:not([hidden]) h1');
+  if (!heading) return;
+  event.preventDefault();
+  heading.focus();
+  heading.scrollIntoView({ block: 'start' });
+});
 window.addEventListener('hashchange', () => render({ focus: true }));
 window.addEventListener('focus', updateNewsDates);
+syncNewsTeasers();
 updateNewsDates();
 setInterval(updateNewsDates, 60000);
 render();
