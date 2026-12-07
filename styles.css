@@ -364,3 +364,10 @@ main { max-width: 1248px; margin: auto; padding: 0 40px; }
   .why-now-grid { grid-template-columns: 1fr; gap: 12px; }
   .why-now-card { padding: 20px; }
 }
+
+/* Why Lean: diagram-led technical narrative. */
+.lean-page .lean-illustration {margin:20px 0 30px; padding:0; overflow:hidden; border:1px solid var(--outline-variant); border-radius:var(--radius-card); background:var(--surface);}
+.lean-page .lean-illustration img {display:block; width:100%; height:auto; aspect-ratio:5/3;}
+.lean-page .lean-scale {margin-bottom:10px;}
+.lean-page .lean-scale-note {font-size:13px; color:var(--on-surface-variant);}
+@media(max-width:600px){.lean-page .lean-illustration{margin:16px 0 24px;border-radius:16px;overflow-x:auto;}.lean-page .lean-illustration img{min-width:560px;}.lean-page .lean-scale .metric{padding:16px;}}
