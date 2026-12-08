@@ -31,12 +31,12 @@ function render({ focus = false } = {}) {
 
   if (target && target !== route && route.contains(target)) {
     requestAnimationFrame(() => {
-      if (route.id === 'lean') {
+      if (route.classList.contains('page')) {
         const appBar = document.querySelector('.app-bar');
         route.style.setProperty('--ld-scroll-offset', ((appBar?.getBoundingClientRect().height || 0) + 16) + 'px');
         if (focus) target.focus({ preventScroll: true });
         const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-        if (id === 'lean-top') window.scrollTo({ top: 0, behavior });
+        if (id === 'lean-top' || target === heading) window.scrollTo({ top: 0, behavior });
         else target.scrollIntoView({ block: 'start', behavior });
       } else target.scrollIntoView({ block: 'start' });
     });
@@ -80,6 +80,14 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
 
 function updateNewsDates() {
   const today = calendarDay(new Date());
+  for (const row of document.querySelectorAll('[data-featured-days]')) {
+    const published = Date.parse(row.dataset.featuredUntil + 'T00:00:00Z');
+    const age = Math.floor((today - published) / 86400000);
+    row.hidden = !Number.isFinite(age) || age < 0 || age >= Number(row.dataset.featuredDays);
+  }
+  for (const strip of document.querySelectorAll('.featured-news')) {
+    strip.hidden = !strip.querySelector('.featured-news-row:not([hidden])');
+  }
   for (const time of document.querySelectorAll('[data-relative-date]')) {
     const event = Date.parse(time.dateTime + 'T00:00:00Z');
     const days = Math.max(0, Math.floor((today - event) / 86400000));
