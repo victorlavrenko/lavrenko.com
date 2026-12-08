@@ -22,7 +22,7 @@ function render({ focus = false } = {}) {
     : heading.innerText.replace(/\s+/g, ' ').trim() + ' | Lean Litigation';
   for (const link of navLinks) {
     const navId = link.hash.slice(1);
-    const active = navId === id ||
+    const active = navId === id || navId === route.id ||
       (navId === 'cases' && (id === 'cases' || ['alpoge', 'lavrenko'].includes(route.id))) ||
       (navId === 'news' && route.id.startsWith('news-'));
     if (active) link.setAttribute('aria-current', 'page');
