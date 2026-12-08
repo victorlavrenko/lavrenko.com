@@ -93,6 +93,10 @@ function updateNewsDates() {
     const days = Math.max(0, Math.floor((today - event) / 86400000));
     time.textContent = days === 0 ? 'Today' : days === 1 ? 'Yesterday' :
       days < 31 ? days + ' days ago' : dateFormat.format(event);
+    if (time.classList.contains('featured-date')) {
+      const words = ['today', 'yesterday', 'two days ago', 'three days ago', 'four days ago', 'five days ago', 'six days ago'];
+      time.textContent = words[days] ?? (days + ' days ago');
+    }
     const freshness = time.parentElement.querySelector('[data-freshness]');
     if (freshness) freshness.hidden = days > 2;
   }
