@@ -641,3 +641,14 @@ main { max-width: 1248px; margin: auto; padding: 0 40px; }
  .summary-benefits li {font-size:.875rem;}
 }
 @media(max-width:360px){.summary-metrics.summary-three {grid-template-columns:1fr;}}
+
+/* Product-first hero and compact, four-destination navigation. */
+#home .hero {grid-template-columns:minmax(0,1fr);gap:0;}
+#home .hero-copy {min-width:0;max-width:none;}
+#home .hero h1 {max-width:none;}
+#home .hero .lede,#home .hero-product {max-width:72ch;}
+@media(max-width:700px){
+ .app-bar nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:100%;}
+ .app-bar nav a {min-width:0;min-height:48px;padding:0 2px;white-space:nowrap;font-size:.8125rem;letter-spacing:0;justify-content:center;}
+}
+@media(max-width:340px){.app-bar nav a {font-size:.75rem;}}
