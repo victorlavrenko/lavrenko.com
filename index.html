@@ -61,6 +61,9 @@ h1,h2,h3,h4,p,figure,blockquote{margin:0}h1,h2,h3,h4{font-weight:400;overflow-wr
 .case-preview:has(.card-target:focus-visible),.story-destination:has(.card-target:focus-visible){background:var(--surface-high)}
 .visual-engine .tech-link{color:var(--on-primary);text-decoration-color:currentColor}
 .visual-engine .tech-link:focus-visible{outline-color:var(--on-primary)}
+/* Balanced typography: keep headlines visually even while preserving left alignment. */
+h1,h2,h3,h4,h5,h6,.recent-title,.breaking-copy,.visual-engine-title {text-wrap:balance}
+@media (min-width:600px){#heading-twin .emphasis{display:block}}
 </style></head>
 <body>
 <a class="skip" href="#main-content">Skip to content</a>
