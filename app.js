@@ -29,6 +29,10 @@ function render({ focus = false } = {}) {
     else link.removeAttribute('aria-current');
   }
 
+  if (route.id === 'lean' && target && target !== route) {
+    const panel = target.closest('details.ld-disclosure');
+    if (panel) panel.open = true;
+  }
   if (target && target !== route && route.contains(target)) {
     requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
   } else {
