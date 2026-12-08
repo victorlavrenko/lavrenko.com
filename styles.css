@@ -371,3 +371,7 @@ main { max-width: 1248px; margin: auto; padding: 0 40px; }
 .lean-page .lean-scale {margin-bottom:10px;}
 .lean-page .lean-scale-note {font-size:13px; color:var(--on-surface-variant);}
 @media(max-width:600px){.lean-page .lean-illustration{margin:16px 0 24px;border-radius:16px;overflow-x:auto;}.lean-page .lean-illustration img{min-width:560px;}.lean-page .lean-scale .metric{padding:16px;}}
+
+/* Product route: allow the expanded navigation to wrap on narrower screens. */
+.app-bar nav { flex-wrap: wrap; }
+@media(max-width:700px) { .app-bar nav a { flex: 1 1 auto; } }

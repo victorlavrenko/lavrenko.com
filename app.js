@@ -95,35 +95,28 @@ updateNewsDates();
 setInterval(updateNewsDates, 60000);
 render();
 
-// Recovery calculator: native inputs and outputs, with a single calculation path.
-const recoveryInput = document.getElementById('recovery-amount');
-const traditionalInput = document.getElementById('traditional-fee');
-const leanInput = document.getElementById('lean-fee');
-const moneyFormat = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0
-});
+// Illustrative funder economics; all inputs are hypothetical.
+const capitalInput = document.getElementById('capital-amount');
+const successInput = document.getElementById('success-rate');
+const yearsInput = document.getElementById('recovery-years');
+const moneyFormat = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0});
 const formatMoney = value => moneyFormat.format(value);
-const calculatorOutputs = Object.fromEntries(
-  ['recovery-value', 'traditional-rate', 'lean-rate', 'traditional-result',
-    'lean-result', 'fee-savings', 'lean-bar'].map(id => [id, document.getElementById(id)])
-);
-
-function updateRecoveryCalculator() {
-  const recovery = Number(recoveryInput.value);
-  const traditional = Number(traditionalInput.value);
-  const lean = Number(leanInput.value);
-  calculatorOutputs['recovery-value'].textContent = formatMoney(recovery);
-  calculatorOutputs['traditional-rate'].textContent = traditional + '%';
-  calculatorOutputs['lean-rate'].textContent = lean + '%';
-  calculatorOutputs['traditional-result'].textContent = formatMoney(recovery * traditional / 100);
-  calculatorOutputs['lean-result'].textContent = formatMoney(recovery * lean / 100);
-  calculatorOutputs['fee-savings'].textContent = formatMoney(recovery * (traditional - lean) / 100);
-  calculatorOutputs['lean-bar'].style.width = (100 * lean / traditional) + '%';
+const setOutput = (id, value) => { document.getElementById(id).textContent = value; };
+function updateFunderCalculator() {
+  const capital = Number(capitalInput.value);
+  const probability = Number(successInput.value) / 100;
+  const years = Number(yearsInput.value);
+  const receipt = 3000000 * probability;
+  const profit = receipt - capital;
+  const annualized = (Math.pow(receipt / capital, 1 / years) - 1) * 100;
+  setOutput('capital-value', formatMoney(capital));
+  setOutput('success-value', successInput.value + '%');
+  setOutput('years-value', years + (years === 1 ? ' year' : ' years'));
+  setOutput('twin-profit', formatMoney(profit));
+  setOutput('twin-return', annualized.toFixed(1) + '% annualized expected-value return proxy');
+  setOutput('profit-difference', formatMoney(profit - 500000));
 }
-
-for (const input of [recoveryInput, traditionalInput, leanInput]) {
-  input.addEventListener('input', updateRecoveryCalculator);
+for (const input of [capitalInput, successInput, yearsInput]) {
+  input.addEventListener('input', updateFunderCalculator);
 }
-updateRecoveryCalculator();
+updateFunderCalculator();
